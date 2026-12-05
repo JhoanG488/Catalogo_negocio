@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Mi Negocio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Mi Negocio</h1>
+    <p>Explora nuestros productos disponibles y pide directo por WhatsApp</p>
+  </header>
+
+  <main class="catalogo">
+    <!-- PRODUCTO 1 -->
+    <article class="card">
+      <img src="https://via.placeholder.com/400x300" alt="Nombre del Producto 1">
+      <div class="card-body">
+        <h2>Producto Ejemplo 1</h2>
+        <p class="descripcion">Descripción breve del producto, talla, color o características.</p>
+        <p class="precio">$45.000 COP</p>
+        <button onclick="pedirWhatsApp('Producto Ejemplo 1', '$45.000 COP')">
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </article>
+
+    <!-- PRODUCTO 2 -->
+    <article class="card">
+      <img src="https://via.placeholder.com/400x300" alt="Nombre del Producto 2">
+      <div class="card-body">
+        <h2>Producto Ejemplo 2</h2>
+        <p class="descripcion">Descripción breve del segundo producto.</p>
+        <p class="precio">$80.000 COP</p>
+        <button onclick="pedirWhatsApp('Producto Ejemplo 2', '$80.000 COP')">
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function pedirWhatsApp(producto, precio) {
+      const telefono = "573115000338"; // Reemplaza con tu número real
+      const mensaje = `Hola, me interesa comprar: *${producto}* (${precio}). ¿Está disponible?`;
+      const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
