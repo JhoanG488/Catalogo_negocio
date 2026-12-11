@@ -43,7 +43,8 @@ body {
 .logo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background-color: #ffffff;
   border-radius: 50%;
 }
 
@@ -361,9 +362,16 @@ body {
 
 .foto-principal {
   width: 100%;
-  height: 260px;
-  object-fit: cover;
-  background-color: #fdfaf7;
+  height: 270px;
+  object-fit: contain; /* Muestra la foto entera sin recortar los pocillos */
+  background-color: #ffffff;
+  padding: 8px;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.foto-principal:hover {
+  transform: scale(1.02);
 }
 
 .miniaturas {
@@ -374,12 +382,14 @@ body {
 }
 
 .miniaturas img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
+  width: 50px;
+  height: 50px;
+  object-fit: contain; /* Evita que el logo y las miniaturas se distorsionen por zoom */
+  background-color: #ffffff;
+  padding: 2px;
   border-radius: 8px;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1.5px solid #ead8d3;
   transition: border-color 0.2s, transform 0.15s;
 }
 
@@ -645,7 +655,8 @@ body {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain; 
+  background-color: #ffffff;
   margin-bottom: 0.7rem;
   border: 2px solid #ffffff;
 }
@@ -700,4 +711,139 @@ body {
   .slide-overlay h2 { font-size: 1.45rem; }
   .mosaico-grid { grid-template-columns: 1fr; }
   .mosaico-item { height: 170px; }
+}
+/* MODAL VISOR DE PRODUCTO AMPLIADO */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 19, 0.85);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.abierto {
+  display: flex;
+}
+
+.modal-contenido {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: aparecerModal 0.2s ease;
+}
+
+@keyframes aparecerModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--rosa-suave);
+  color: var(--texto-oscuro);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.modal-visor {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #f0e3df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 380px;
+  margin-bottom: 0.9rem;
+}
+
+.modal-visor img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e5d5d0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.modal-nav.prev { left: 10px; }
+.modal-nav.next { right: 10px; }
+
+.modal-miniaturas {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.modal-miniaturas img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 2px solid #ead8d3;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.modal-miniaturas img.activa {
+  border-color: var(--coral-acento);
+}
+
+.modal-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.modal-info p {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.modal-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #f0e3df;
+}
+
+@media (max-width: 600px) {
+  .modal-visor { height: 270px; }
 }

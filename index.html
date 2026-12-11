@@ -149,6 +149,27 @@
     </div>
   </aside>
 
+  <!-- MODAL PARA VER PRODUCTO E IMÁGENES EN GRANDE -->
+  <div class="modal-backdrop" id="modalProducto" onclick="cerrarModalFondo(event)">
+    <div class="modal-contenido">
+      <button class="modal-cerrar" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+      <div class="modal-visor">
+        <button class="modal-nav prev" onclick="cambiarFotoModal(-1)" aria-label="Anterior">&#10094;</button>
+        <img id="modalImagenGrande" src="" alt="Vista ampliada">
+        <button class="modal-nav next" onclick="cambiarFotoModal(1)" aria-label="Siguiente">&#10095;</button>
+      </div>
+      <div class="modal-miniaturas" id="modalMiniaturas"></div>
+      <div class="modal-info">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalDescripcion"></p>
+        <div class="modal-pie">
+          <span class="precio" id="modalPrecio" style="margin:0;"></span>
+          <div class="card-acciones" id="modalBotones" style="min-width: 240px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
   <!-- PIE DE PÁGINA CON REDES Y CONTACTO -->
   <footer class="footer">
     <div class="footer-contenido">
@@ -539,14 +560,14 @@
         ]
       },
       {
-        id: "prod-termo-digital",
-        nombre: "Termo Digital Personalizado",
+        id: "prod-termo-personalizado",
+        nombre: "Termo  Personalizado",
         categoria: "Termos",
         precio: 0,
         precioTexto: "$0.0 COP",
         descripcion: "Termo inteligente con pantalla táctil medidora de temperatura, personalizado con tu nombre o diseño favorito.",
         fotos: [
-          "img/TermoDigitalPersonalizado.png",
+          "img/TermoPersonalizado.png",
           LOGO_MARCA
         ]
       },
@@ -591,7 +612,7 @@
 
         return `
           <article class="card" id="${prod.id}">
-            <img id="foto-${prod.id}" class="foto-principal" src="${prod.fotos[0]}" alt="${prod.nombre}" loading="lazy">
+            <img id="foto-${prod.id}" class="foto-principal" src="${prod.fotos[0]}" alt="${prod.nombre}" onclick="abrirModal('${prod.id}')" loading="lazy">
             <div class="miniaturas">${miniaturasHTML}</div>
             <div class="card-body">
               <span class="card-cat">${prod.categoria}</span>
@@ -780,6 +801,72 @@
     }
 
     setInterval(() => moverSlide(1), 4500);
+
+    // --- VISOR MODAL AMPLIADO ---
+    let productoModalActual = null;
+    let indiceFotoModal = 0;
+
+    function abrirModal(idProducto) {
+      const prod = PRODUCTOS.find(p => p.id === idProducto);
+      if (!prod) return;
+
+      productoModalActual = prod;
+      // Detecta qué foto estaba viendo el usuario en la tarjeta
+      const imgTarjeta = document.getElementById(`foto-${idProducto}`);
+      const srcActual = imgTarjeta ? imgTarjeta.getAttribute("src") : prod.fotos[0];
+      const idxEncontrado = prod.fotos.indexOf(srcActual);
+      indiceFotoModal = idxEncontrado >= 0 ? idxEncontrado : 0;
+
+      document.getElementById("modalTitulo").textContent = prod.nombre;
+      document.getElementById("modalDescripcion").textContent = prod.descripcion;
+      document.getElementById("modalPrecio").textContent = prod.precioTexto;
+      document.getElementById("modalBotones").innerHTML = `
+        <button class="btn-carrito" onclick="agregarAlCarrito('${prod.id}'); cerrarModal();">+ Añadir al carrito</button>
+        <button class="btn-whatsapp" onclick="pedirWhatsApp('${prod.nombre}', '${prod.precioTexto}')">Pedir directo</button>
+      `;
+
+      actualizarVistaModal();
+      document.getElementById("modalProducto").classList.add("abierto");
+    }
+
+    function actualizarVistaModal() {
+      if (!productoModalActual) return;
+      const fotos = productoModalActual.fotos;
+      document.getElementById("modalImagenGrande").src = fotos[indiceFotoModal];
+
+      document.getElementById("modalMiniaturas").innerHTML = fotos.map((f, i) => `
+        <img
+          src="${f}"
+          class="${i === indiceFotoModal ? 'activa' : ''}"
+          onclick="seleccionarFotoModal(${i})"
+          alt="Miniatura ${i + 1}"
+        >
+      `).join("");
+    }
+
+    function seleccionarFotoModal(indice) {
+      indiceFotoModal = indice;
+      actualizarVistaModal();
+    }
+
+    function cambiarFotoModal(delta) {
+      if (!productoModalActual) return;
+      const total = productoModalActual.fotos.length;
+      indiceFotoModal = (indiceFotoModal + delta + total) % total;
+      actualizarVistaModal();
+    }
+
+    function cerrarModal() {
+      document.getElementById("modalProducto").classList.remove("abierto");
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target.id === "modalProducto") cerrarModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModal();
+    });
 
     // Inicializar catálogo al cargar
     renderizarCatalogo(PRODUCTOS);
