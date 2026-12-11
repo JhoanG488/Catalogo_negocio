@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Irie Detalles | ¡Celebra la vida!</title>
-  <!-- Icono en la pestaña del navegador -->
   <link rel="icon" href="img/irie_Detalles.jpg" type="image/jpeg">
-  <!-- Tipografías elegantes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,50 +12,778 @@
 </head>
 <body>
 
+  <!-- ENCABEZADO DE MARCA -->
   <header class="header">
     <div class="logo-wrapper">
       <img src="img/irie_Detalles.jpg" alt="Logo Irie Detalles" class="logo-img">
     </div>
     <span class="badge-marca">¡Celebra la vida!</span>
     <h1>Irie Detalles</h1>
-    <p>Detalles personalizados hechos con amor para cada ocasión especial. Elige tu favorito y pídelo por WhatsApp.</p>
+    <p>Detalles personalizados hechos con amor para cada ocasión especial. Arma tu carrito o pide directo por WhatsApp.</p>
   </header>
 
-  <main class="catalogo">
-    <!-- PRODUCTO 1 -->
-    <article class="card">
-  <!-- Foto principal que se ve en grande -->
-  <img id="foto-prod1" class="foto-principal" src="img/Body1.png" alt="Producto 1 Body">
-  
-  <!-- Miniaturas para cambiar la foto -->
-  <div class="miniaturas">
-    <img src="img/Body2.png" onclick="cambiarFoto('foto-prod1', this.src)" alt="Vista 2">
-    <img src="img/body3.png" onclick="cambiarFoto('foto-prod1', this.src)" alt="Vista 3">
-    <img src="img/Body4.png" onclick="cambiarFoto('foto-prod1', this.src)" alt="Vista 4">
-  </div>
+  <!-- SECCIÓN VITRINA ESTILO MOSAICO / CARRUSEL AUTOMÁTICO -->
+  <section class="vitrina-koaj" aria-label="Destacados Irie Detalles">
+    <div class="hero-slider">
+      <button class="slider-btn prev" onclick="moverSlide(-1)" aria-label="Anterior">&#10094;</button>
+      <div class="slides-track" id="slidesTrack">
+        <div class="slide" onclick="filtrarPorTexto('Pocillo')">
+          <img src="img/Personaliza_mugs.png" alt="Pocillos personalizados">
+          <div class="slide-overlay">
+            <span class="slide-tag">COLECCIÓN MUGS</span>
+            <h2>POCILLOS PERSONALIZADOS</h2>
+            <p>Anime, videojuegos, series y mágicos desde <strong>$22.000</strong></p>
+            <span class="slide-cta">EXPLORAR MUGS</span>
+          </div>
+        </div>
+        <div class="slide" onclick="filtrarPorTexto('Ancheta')">
+          <img src="img/SuperAnchetaEspecial.png" alt="Anchetas y regalos">
+          <div class="slide-overlay">
+            <span class="slide-tag">REGALOS ÚNICOS</span>
+            <h2>ANCHETAS SORPRESA</h2>
+            <p>Diseños temáticos para cumpleaños, amor y fechas especiales</p>
+            <span class="slide-cta">VER ANCHETAS</span>
+          </div>
+        </div>
+        <div class="slide" onclick="filtrarPorTexto('Personalizado')">
+          <img src="img/Body2.png" alt="Prendas personalizadas">
+          <div class="slide-overlay">
+            <span class="slide-tag">PRENDAS & DETALLES</span>
+            <h2>BODIES, CAMISETAS Y BUZOS</h2>
+            <p>Estampados duraderos con tu diseño o personaje favorito</p>
+            <span class="slide-cta">VER PRENDAS</span>
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn next" onclick="moverSlide(1)" aria-label="Siguiente">&#10095;</button>
+    </div>
 
-  <div class="card-body">
-    <h2>Body Personalizable</h2>
-    <p class="descripcion">Agrégale tu diseño, texto o foto favorita. Tela suave, ajuste cómodo y estampado duradero. Ideal para ocasiones especiales, regalos o emprendimientos. Consulta tallas, colores y tiempos de entrega.</p>
-    <p class="precio">$38.000 COP</p>
-    <button onclick="pedirWhatsApp('Body Personalizable', '$38.000 COP')">
-      Pedir por WhatsApp
-    </button>
-  </div>
-</article>
+    <!-- Mosaico inferior de 3 columnas -->
+    <div class="mosaico-grid">
+      <div class="mosaico-item" onclick="irAProducto('prod-pocillo-magico')">
+        <img src="img/posilloRealMadridPortada.png" alt="Pocillo Mágico Termosensible">
+        <div class="mosaico-info">
+          <h3>POCILLO MÁGICO</h3>
+          <p>DESDE: <strong>$22.000</strong></p>
+          <span class="mosaico-plus">+</span>
+        </div>
+      </div>
+      <div class="mosaico-item" onclick="irAProducto('prod-pocillo-tapa')">
+        <img src="img/posilloTapaPortada.png" alt="Pocillo con Tapa y Cuchara">
+        <div class="mosaico-info">
+          <h3>POCILLO TAPA & CUCHARA</h3>
+          <p>A SOLO: <strong>$35.000</strong></p>
+          <span class="mosaico-plus">+</span>
+        </div>
+      </div>
+      <div class="mosaico-item" onclick="irAProducto('prod-pocillo-3d')">
+        <img src="img/Personaliza_mugs.png" alt="Pocillo 3D Personalizado">
+        <div class="mosaico-info">
+          <h3>POCILLO 3D PERSONALIZADO</h3>
+          <p>A SOLO: <strong>$38.000</strong></p>
+          <span class="mosaico-plus">+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR Y SUGERENCIAS -->
+  <section class="buscador-section">
+    <div class="buscador-box">
+      <input
+        type="text"
+        id="inputBuscador"
+        placeholder="Busca pocillos, anchetas, alcancías, esferas, camisetas, Dragon Ball..."
+        oninput="buscarProductos()"
+        autocomplete="off"
+      >
+      <button type="button" class="btn-limpiar" id="btnLimpiar" onclick="limpiarBusqueda()" style="display:none;">✕</button>
+    </div>
+
+    <!-- Sugerencias rápidas y próximas categorías -->
+    <div class="sugerencias-bar">
+      <span class="sugerencias-label">Sugerencias:</span>
+      <button type="button" class="chip" onclick="filtrarPorTexto('')">Todos</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Pocillo')">Pocillos & Mugs</button>
+      <button type="button" class="chip chip-destacado" onclick="filtrarPorTexto('3D')">✨ Pocillos 3D ($38.000)</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Ancheta')">Anchetas</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Alcancía')">Alcancías</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Dulcero')">Dulceros</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Esfera')">Esferas & Navidad</button>
+      <button type="button" class="chip" onclick="filtrarPorTexto('Camisetas')">Camisetas y Buzos (Bajo pedido)</button>
+    </div>
+
+    <!-- Banner contextual de sugerencia cuando buscan pocillos o prendas -->
+    <div id="alertaSugerencia" class="alerta-sugerencia" style="display:none;"></div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="catalogo" id="contenedorCatalogo">
+    <!-- Se renderiza dinámicamente desde el arreglo PRODUCTOS para mantener búsqueda y carrito sincronizados -->
   </main>
 
+  <!-- BOTÓN FLOTANTE DEL CARRITO -->
+  <button class="carrito-flotante" onclick="toggleCarrito()" aria-label="Abrir carrito">
+    🛒 Carrito (<span id="contadorCarrito">0</span>)
+  </button>
+
+  <!-- PANEL LATERAL DEL CARRITO -->
+  <div class="carrito-backdrop" id="carritoBackdrop" onclick="toggleCarrito()"></div>
+  <aside class="carrito-drawer" id="carritoDrawer">
+    <div class="carrito-header">
+      <h2>Tu Pedido en Irie Detalles</h2>
+      <button class="cerrar-carrito" onclick="toggleCarrito()">✕</button>
+    </div>
+    <div class="carrito-lista" id="listaCarrito">
+      <p class="carrito-vacio">Aún no has agregado productos a tu carrito.</p>
+    </div>
+    <div class="carrito-footer">
+      <div class="carrito-total">
+        <span>Total estimado:</span>
+        <strong id="totalCarrito">$0 COP</strong>
+      </div>
+      <p class="carrito-nota">* Los productos en $0.0 se cotizan según diseño personalizado al enviar el pedido.</p>
+      <button class="btn-enviar-carrito" onclick="enviarCarritoWhatsApp()">
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- PIE DE PÁGINA CON REDES Y CONTACTO -->
+  <footer class="footer">
+    <div class="footer-contenido">
+      <img src="img/irie_Detalles.jpg" alt="Irie Detalles" class="footer-logo">
+      <h3>Irie Detalles — ¡Celebra la vida!</h3>
+      <p>¿Tienes una idea especial o quieres personalizar tu regalo? Escríbenos directamente:</p>
+      <div class="footer-links">
+        <a href="https://wa.me/573115000338?text=Hola%20Irie%20Detalles,%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener" class="footer-btn whatsapp">
+          WhatsApp: 311 500 0338
+        </a>
+        <a href="https://www.instagram.com/irie.detalles/" target="_blank" rel="noopener" class="footer-btn instagram">
+          Instagram: @irie.detalles
+        </a>
+      </div>
+      <span class="footer-copy">© 2026 Irie Detalles. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
   <script>
-  function pedirWhatsApp(producto, precio) {
-    const telefono = "573115000338";
-    const mensaje = `Hola, me interesa comprar: *${producto}* (${precio}). ¿Está disponible?`;
-    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-    window.open(url, "_blank");
-  }
-  function cambiarFoto(idImagenPrincipal, nuevaRuta) {
-    document.getElementById(idImagenPrincipal).src = nuevaRuta;
-  }
-</script>
+    const LOGO_MARCA = "img/irie_Detalles.jpg";
+    const TELEFONO_WHATSAPP = "573115000338";
+
+    // CATÁLOGO COMPLETO (Cada producto cierra con img/irie_Detalles.jpg)
+    const PRODUCTOS = [
+      // --- POCILLOS & MUGS ---
+      {
+        id: "prod-pocillo-magico",
+        nombre: "Pocillo Mágico Termosensible Personalizado",
+        categoria: "Pocillos",
+        precio: 22000,
+        precioTexto: "$22.000 COP",
+        descripcion: "Pocillo mágico que cambia de color y revela tu imagen oculta al verter líquido caliente. Ideal para fotos, mensajes sorpresa o diseños como Real Madrid. (También disponible versión 3D a $38.000).",
+        fotos: [
+          "img/posilloRealMadridPortada.png",
+          "img/posilloRealMadrid3.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-pocillo-tapa",
+        nombre: "Pocillo Personalizado con Tapa Suave y Cuchara",
+        categoria: "Pocillos",
+        precio: 35000,
+        precioTexto: "$35.000 COP",
+        descripcion: "Set completo de pocillo personalizado acompañado de base suave de color, tapa protectora flexible a juego y cucharita. Perfecto para oficina o regalo.",
+        fotos: [
+          "img/posilloTapaPortada.png",
+          "img/posilloTapa.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-pocillo-3d",
+        nombre: "Pocillo 3D Personalizado (Edición Especial)",
+        categoria: "Pocillos",
+        precio: 38000,
+        precioTexto: "$38.000 COP",
+        descripcion: "Pocillo con efecto visual 3D en alta definición. Personalízalo con tus personajes favoritos de videojuegos, anime, series animadas o equipos de fútbol.",
+        fotos: [
+          "img/Personaliza_mugs.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-pocillo-tematico",
+        nombre: "Pocillo Personalizado (Videojuegos, Anime, Series y Fútbol)",
+        categoria: "Pocillos",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Mugs estampados de alta durabilidad con tus temáticas favoritas: Dragon Ball Z, El Principito, videojuegos populares, series animadas y clubes de fútbol. Pregunta por el tuyo o pásalo a versión 3D ($38.000).",
+        fotos: [
+          "img/Personaliza_mugs.png",
+          "img/posilloDragonballZ.png",
+          "img/posilloElPrincipitoNocheEstrellada.png",
+          LOGO_MARCA
+        ]
+      },
+
+      // --- PRENDAS PERSONALIZADAS ---
+      {
+        id: "prod-body",
+        nombre: "Body Personalizado",
+        categoria: "Prendas",
+        precio: 38000,
+        precioTexto: "$38.000 COP",
+        descripcion: "Agrégale tu diseño, texto o foto favorita. Tela suave, ajuste cómodo y estampado duradero. Ideal para ocasiones especiales, bebés, regalos o emprendimientos.",
+        fotos: [
+          "img/Body2.png",
+          "img/Body1.png",
+          "img/body3.png",
+          "img/Body4.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-camisetas-buzos",
+        nombre: "Camisetas y Buzos Personalizados (Bajo Pedido)",
+        categoria: "Prendas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Próximamente catálogo completo. Personalizamos camisetas y buzos con estampados de anime, videojuegos, parejas, logos o frases únicas en todas las tallas.",
+        fotos: [
+          LOGO_MARCA
+        ]
+      },
+
+      // --- ALCANCÍAS ---
+      {
+        id: "prod-alcancia-clasica",
+        nombre: "Alcancías Personalizadas",
+        categoria: "Alcancias",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Alcancías decoradas y personalizadas con el nombre, personaje o temática que elijas para incentivar el ahorro o dar un detalle original.",
+        fotos: [
+          "img/AlcanciasPersonalizadasPortada.png",
+          "img/AlcanciasPersonalizadas2.png",
+          "img/AlcanciasPersonalizadas3.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-alcancia-cerdito",
+        nombre: "Alcancías Personalizadas de Cerdito",
+        categoria: "Alcancias",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Tiernas alcancías en forma de cerdito pintadas y personalizadas a mano según tu personaje, profesión o dedicatoria favorita.",
+        fotos: [
+          "img/AlcanciasPersonalizadasDeCerditoPortada.png",
+          "img/AlcanciasPersonalizadasDeCerdito2.png",
+          "img/AlcanciasPersonalizadasDeCerdito3.png",
+          LOGO_MARCA
+        ]
+      },
+
+      // --- ANCHETAS ---
+      {
+        id: "prod-ancheta-goku",
+        nombre: "Ancheta Cabeza de Goku (Dragon Ball)",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Ancheta temática inspirada en Goku, cargada de dulces y detalles ideales para fanáticos del anime.",
+        fotos: [
+          "img/AnchetaCabezaDeGokuPortada.png",
+          "img/AnchetaCabezaDeGoku2.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-spiderman",
+        nombre: "Ancheta Temática Spider-Man & Miles Morales",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Ancheta personalizada de superhéroes disponible en edición clásica de Spider-Man o Miles Morales, repleta de golosinas.",
+        fotos: [
+          "img/AnchetaSpiderManPortada.png",
+          "img/AnchetaSpiderMan2.png",
+          "img/AnchetaSpiderManMilesMorales.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-bowser",
+        nombre: "Ancheta Temática Bowser (Super Mario)",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Detalle gamer inspirado en Bowser de Super Mario Bros, personalizado con dulces y decoración temática.",
+        fotos: [
+          "img/AnchetaBowser.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-mickey",
+        nombre: "Ancheta Temática Mickey Mouse",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Ancheta decorada de Mickey Mouse con surtido de dulces, ideal para cumpleaños infantiles y sorpresas.",
+        fotos: [
+          "img/AnchetaMickeyMouse.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-kinder",
+        nombre: "Ancheta Kinder Sorpresa",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Ancheta especial con temática Kinder Sorpresa, combinación perfecta de chocolates y presentación llamativa.",
+        fotos: [
+          "img/AnchetaKinderSorpresa.png",
+          "img/AnchetaKinderSorpresa2.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-unicornio",
+        nombre: "Ancheta Especial Unicornio",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Diseño mágico en tonos pastel con temática de unicornio, dulces seleccionados y tarjeta personalizada.",
+        fotos: [
+          "img/AnchetaEspecialUnicornio.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-amor",
+        nombre: "Ancheta Romántica de Amor",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Detalle romántico pensado para aniversarios, amor y amistad o declaraciones especiales.",
+        fotos: [
+          "img/AnchetaDeAmor.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-floral",
+        nombre: "Ancheta Floral & Día de la Madre",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Arreglo elegante con detalles florales y dulces, ideal para celebrar el Día de la Madre o cumpleaños.",
+        fotos: [
+          "img/AnchetaFloral.png",
+          "img/AnchetaFloralFelizDiaMama.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-mujer",
+        nombre: "Ancheta Especial Día de la Mujer",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Detalle conmemorativo y delicado diseñado para sorprender en el Día de la Mujer.",
+        fotos: [
+          "img/AnchetasParaElDiaDeLaMujer.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-navidad",
+        nombre: "Ancheta de Navidad y Año Nuevo",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Ancheta festiva con decoración navideña para compartir en familia, novenas o regalos empresariales.",
+        fotos: [
+          "img/AnchetaDeNavidadYañoNuevo.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-ancheta-especial",
+        nombre: "Ancheta Especial Personalizada",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Armamos tu ancheta a medida con los colores, snacks y mensaje que prefieras.",
+        fotos: [
+          "img/AnchetaEspecial.png",
+          "img/AnchetaEspecial1.1.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-super-ancheta",
+        nombre: "Súper Ancheta Especial Deluxe",
+        categoria: "Anchetas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Nuestra presentación más completa y llamativa para celebraciones inolvidables.",
+        fotos: [
+          "img/SuperAnchetaEspecial.png",
+          LOGO_MARCA
+        ]
+      },
+
+      // --- DULCEROS Y CAJAS ---
+      {
+        id: "prod-dulceros-unico",
+        nombre: "Dulceros Personalizados Estilo Único",
+        categoria: "Dulceros",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Dulceros creativos hechos a medida para fiestas infantiles, recordatorios y eventos temáticos.",
+        fotos: [
+          "img/DulcerosPersonalizadosEstiloUnicoPortada.png",
+          "img/DulcerosPersonalizadosEstiloUnico2.png",
+          "img/DulcerosPersonalizadosEstiloUnico3.png",
+          "img/DulcerosPersonalizadosEstiloUnico4.png",
+          "img/DulcerosPersonalizadosEstiloUnico5.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-dulcero-encantado",
+        nombre: "Dulcero Encantado Personalizado",
+        categoria: "Dulceros",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Diseño mágico y detallado ideal para sorprender a los invitados de tu celebración.",
+        fotos: [
+          "img/DulceroEncantadoPortada.png",
+          "img/DulceroEncantado2.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-caja-elsa",
+        nombre: "Caja Dulcera Temática Elsa (Frozen)",
+        categoria: "Dulceros",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Caja dulcera personalizada inspirada en Elsa de Frozen, perfecta para cumpleaños temáticos.",
+        fotos: [
+          "img/CajaDulceraElsaPortada.png",
+          "img/cajaDulceraElsa2.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-caja-halloween",
+        nombre: "Caja Dulcera Temática Halloween",
+        categoria: "Dulceros",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Caja dulcera personalizada para pedir dulces o regalar en temporada de Halloween.",
+        fotos: [
+          "img/cajaDulceraHalloween2.png",
+          LOGO_MARCA
+        ]
+      },
+
+      // --- ESFERAS, TERMOS Y VELAS ---
+      {
+        id: "prod-esferas-burbuja",
+        nombre: "Esferas Burbuja Personalizadas",
+        categoria: "Esferas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Esferas transparentes tipo burbuja personalizadas en su interior con nombres, mensajes o detalles decorativos.",
+        fotos: [
+          "img/EsferasBurbujaPersonalizadasPortada.png",
+          "img/EsferaBurbujaPortada1.1.png",
+          "img/EsferasBurbujaPersonalizada2.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-esferas-navidad",
+        nombre: "Esferas de Navidad Personalizadas",
+        categoria: "Esferas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Bolas navideñas personalizadas con los nombres de tu familia o mascotas para decorar tu árbol.",
+        fotos: [
+          "img/EsferasNavidadPersonalizadasPortada.png",
+          "img/EsferasNavidad2.png",
+          "img/EsferasNavidad3.png",
+          "img/EsferasNavidad4.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-esferas-personalizadas",
+        nombre: "Esferas Decorativas Personalizadas",
+        categoria: "Esferas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Esferas temáticas personalizadas para obsequios, recuerdos o decoración de fechas especiales.",
+        fotos: [
+          "img/EsferasPersonalizadasPortada1.1.png",
+          "img/EsferasPersonalizadas1.2.png",
+          "img/EsferasPersonalizadas1.3.png",
+          "img/EsferasPersonalizadas1.4.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-termo-digital",
+        nombre: "Termo Digital Personalizado",
+        categoria: "Termos",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Termo inteligente con pantalla táctil medidora de temperatura, personalizado con tu nombre o diseño favorito.",
+        fotos: [
+          "img/TermoDigitalPersonalizado.png",
+          LOGO_MARCA
+        ]
+      },
+      {
+        id: "prod-velas",
+        nombre: "Velas Aromáticas y Decorativas Personalizadas",
+        categoria: "Velas",
+        precio: 0,
+        precioTexto: "$0.0 COP",
+        descripcion: "Velas personalizadas con mensajes especiales, ideales para recordatorios, velitas o regalos con significado.",
+        fotos: [
+          "img/VelasPersonalizadasPortada.png",
+          "img/velasPersonalizadas2.png",
+          LOGO_MARCA
+        ]
+      }
+    ];
+
+    // --- RENDERIZADO DEL CATÁLOGO ---
+    function renderizarCatalogo(lista) {
+      const contenedor = document.getElementById("contenedorCatalogo");
+      if (lista.length === 0) {
+        contenedor.innerHTML = `
+          <div class="sin-resultados">
+            <h3>No encontramos ese producto exacto</h3>
+            <p>¿Buscas camisetas, buzos o un diseño personalizado nuevo? Escríbenos por WhatsApp y lo hacemos realidad.</p>
+            <button onclick="pedirWhatsApp('Diseño personalizado a medida', 'Por cotizar')">Cotizar por WhatsApp</button>
+          </div>
+        `;
+        return;
+      }
+
+      contenedor.innerHTML = lista.map((prod) => {
+        const miniaturasHTML = prod.fotos.map((foto, idx) => `
+          <img
+            src="${foto}"
+            onclick="cambiarFoto('foto-${prod.id}', this.src)"
+            alt="${prod.nombre} vista ${idx + 1}"
+            loading="lazy"
+          >
+        `).join("");
+
+        return `
+          <article class="card" id="${prod.id}">
+            <img id="foto-${prod.id}" class="foto-principal" src="${prod.fotos[0]}" alt="${prod.nombre}" loading="lazy">
+            <div class="miniaturas">${miniaturasHTML}</div>
+            <div class="card-body">
+              <span class="card-cat">${prod.categoria}</span>
+              <h2>${prod.nombre}</h2>
+              <p class="descripcion">${prod.descripcion}</p>
+              <p class="precio">${prod.precioTexto}</p>
+              <div class="card-acciones">
+                <button class="btn-carrito" onclick="agregarAlCarrito('${prod.id}')">
+                  + Añadir al carrito
+                </button>
+                <button class="btn-whatsapp" onclick="pedirWhatsApp('${prod.nombre}', '${prod.precioTexto}')">
+                  Pedir directo
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // --- CAMBIO DE MINIATURAS ---
+    function cambiarFoto(idImagenPrincipal, nuevaRuta) {
+      document.getElementById(idImagenPrincipal).src = nuevaRuta;
+    }
+
+    // --- BUSCADOR Y SUGERENCIAS INTELIGENTES ---
+    function buscarProductos() {
+      const texto = document.getElementById("inputBuscador").value.toLowerCase().trim();
+      const btnLimpiar = document.getElementById("btnLimpiar");
+      const alerta = document.getElementById("alertaSugerencia");
+
+      btnLimpiar.style.display = texto.length > 0 ? "block" : "none";
+
+      // Sugerencia especial cuando buscan pocillos o mugs
+      if (texto.includes("pocillo") || texto.includes("posillo") || texto.includes("mug")) {
+        alerta.style.display = "flex";
+        alerta.innerHTML = `
+          <span>💡 <strong>Sugerencia Irie:</strong> ¡También puedes pedir tu diseño en <strong>Pocillo 3D por $38.000 COP</strong> o Mágico por $22.000!</span>
+          <button type="button" onclick="irAProducto('prod-pocillo-3d')">Ver Pocillo 3D</button>
+        `;
+      } else if (texto.includes("camisa") || texto.includes("buzo") || texto.includes("buso")) {
+        alerta.style.display = "flex";
+        alerta.innerHTML = `
+          <span>👕 <strong>Prendas personalizadas:</strong> Realizamos camisetas y buzos bajo pedido con el diseño que quieras.</span>
+          <button type="button" onclick="pedirWhatsApp('Camiseta o Buzo Personalizado', '$0.0 COP')">Cotizar diseño</button>
+        `;
+      } else {
+        alerta.style.display = "none";
+      }
+
+      const filtrados = PRODUCTOS.filter(p =>
+        p.nombre.toLowerCase().includes(texto) ||
+        p.descripcion.toLowerCase().includes(texto) ||
+        p.categoria.toLowerCase().includes(texto)
+      );
+
+      renderizarCatalogo(filtrados);
+    }
+
+    function filtrarPorTexto(termino) {
+      const input = document.getElementById("inputBuscador");
+      input.value = termino;
+      buscarProductos();
+      document.getElementById("contenedorCatalogo").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function limpiarBusqueda() {
+      document.getElementById("inputBuscador").value = "";
+      buscarProductos();
+    }
+
+    function irAProducto(idProducto) {
+      limpiarBusqueda();
+      setTimeout(() => {
+        const el = document.getElementById(idProducto);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("resaltar-card");
+          setTimeout(() => el.classList.remove("resaltar-card"), 1800);
+        }
+      }, 100);
+    }
+
+    // --- CARRITO DE COMPRAS ---
+    let carrito = [];
+
+    function agregarAlCarrito(idProducto) {
+      const prod = PRODUCTOS.find(p => p.id === idProducto);
+      if (!prod) return;
+
+      const existente = carrito.find(item => item.id === idProducto);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({ ...prod, cantidad: 1 });
+      }
+      actualizarVistaCarrito();
+      toggleCarrito(true);
+    }
+
+    function cambiarCantidad(idProducto, delta) {
+      const idx = carrito.findIndex(item => item.id === idProducto);
+      if (idx === -1) return;
+
+      carrito[idx].cantidad += delta;
+      if (carrito[idx].cantidad <= 0) {
+        carrito.splice(idx, 1);
+      }
+      actualizarVistaCarrito();
+    }
+
+    function actualizarVistaCarrito() {
+      const lista = document.getElementById("listaCarrito");
+      const contador = document.getElementById("contadorCarrito");
+      const totalEl = document.getElementById("totalCarrito");
+
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      contador.textContent = totalItems;
+
+      if (carrito.length === 0) {
+        lista.innerHTML = `<p class="carrito-vacio">Aún no has agregado productos a tu carrito.</p>`;
+        totalEl.textContent = "$0 COP";
+        return;
+      }
+
+      let suma = 0;
+      lista.innerHTML = carrito.map(item => {
+        suma += item.precio * item.cantidad;
+        return `
+          <div class="carrito-item">
+            <img src="${item.fotos[0]}" alt="${item.nombre}">
+            <div class="carrito-item-info">
+              <h4>${item.nombre}</h4>
+              <span>${item.precioTexto}</span>
+              <div class="carrito-controles">
+                <button onclick="cambiarCantidad('${item.id}', -1)">-</button>
+                <strong>${item.cantidad}</strong>
+                <button onclick="cambiarCantidad('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `$${suma.toLocaleString("es-CO")} COP`;
+    }
+
+    function toggleCarrito(forzarAbrir = null) {
+      const drawer = document.getElementById("carritoDrawer");
+      const backdrop = document.getElementById("carritoBackdrop");
+      const abrir = forzarAbrir !== null ? forzarAbrir : !drawer.classList.contains("abierto");
+
+      drawer.classList.toggle("abierto", abrir);
+      backdrop.classList.toggle("abierto", abrir);
+    }
+
+    function enviarCarritoWhatsApp() {
+      if (carrito.length === 0) {
+        alert("Agrega al menos un producto al carrito antes de enviar.");
+        return;
+      }
+
+      let lineas = carrito.map(item =>
+        `• ${item.cantidad}x *${item.nombre}* (${item.precioTexto})`
+      ).join("\n");
+
+      const suma = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+      const mensaje = `Hola *Irie Detalles*, quiero hacer el siguiente pedido:\n\n${lineas}\n\n*Total estimado:* $${suma.toLocaleString("es-CO")} COP\n¿Me confirmas disponibilidad y personalización?`;
+
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    function pedirWhatsApp(producto, precio) {
+      const mensaje = `Hola *Irie Detalles*, me interesa comprar: *${producto}* (${precio}). ¿Está disponible?`;
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    // --- CARRUSEL AUTOMÁTICO SUPERIOR ---
+    let slideActual = 0;
+    const totalSlides = 3;
+
+    function moverSlide(direccion) {
+      slideActual = (slideActual + direccion + totalSlides) % totalSlides;
+      const track = document.getElementById("slidesTrack");
+      track.style.transform = `translateX(-${slideActual * 100}%)`;
+    }
+
+    setInterval(() => moverSlide(1), 4500);
+
+    // Inicializar catálogo al cargar
+    renderizarCatalogo(PRODUCTOS);
+  </script>
 
 </body>
 </html>
